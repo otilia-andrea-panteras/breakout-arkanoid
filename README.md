@@ -1,4 +1,5 @@
 # Pong Game made in Godot engine
+[![Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](https://unlicense.org)   
  A classic breakout simulation in 2D with paddle, ball physics, bricks, scoring system and levels. ⁠
 
 ## Technical
