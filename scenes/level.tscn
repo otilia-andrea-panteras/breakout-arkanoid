@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://ww4ibqurudd2"]
+
+[ext_resource type="PackedScene" uid="uid://ds3138lcs240h" path="res://scenes/paddle.tscn" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://bto4usnoouyf2" path="res://scripts/level.gd" id="1_w8frs"]
+[ext_resource type="Texture2D" uid="uid://giyyow17e50l" path="res://assets/fondo-madera.jpg" id="2_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://332p516iifm4" path="res://scenes/ball.tscn" id="2_w7c3h"]
+[ext_resource type="Texture2D" uid="uid://bqna31yddblsr" path="res://assets/fondo-gris.jpg" id="4_2r41h"]
+[ext_resource type="Texture2D" uid="uid://cdl7qx77fuk1n" path="res://assets/fondo-estrellas.jpg" id="4_mx8sn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7c3h"]
+size = Vector2(10, 660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
+size = Vector2(1172, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2r41h"]
+size = Vector2(1171, 20)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_w8frs")
+
+[node name="FondoMadera" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = -1
+position = Vector2(563.75, 277.5)
+scale = Vector2(0.64921874, 0.64921874)
+texture = ExtResource("2_mx8sn")
+
+[node name="FondoEstrellas" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = -1
+position = Vector2(582.64526, 305)
+scale = Vector2(0.6224257, 0.6224257)
+texture = ExtResource("4_mx8sn")
+
+[node name="FondoGris" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = -1
+position = Vector2(570.75006, 311.5)
+scale = Vector2(0.6335937, 0.63359374)
+texture = ExtResource("4_2r41h")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Paddle" parent="." instance=ExtResource("1_2q6dc")]
+position = Vector2(571, 582)
+
+[node name="Ball" parent="." instance=ExtResource("2_w7c3h")]
+position = Vector2(576, 559)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Left Wall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-5, 320)
+shape = SubResource("RectangleShape2D_w7c3h")
+
+[node name="Right Wall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1157, 320)
+shape = SubResource("RectangleShape2D_w7c3h")
+
+[node name="Celling" type="CollisionShape2D" parent="Walls"]
+position = Vector2(576, -5)
+shape = SubResource("RectangleShape2D_w8frs")
+
+[node name="DeathZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone"]
+position = Vector2(575.5, 658)
+shape = SubResource("RectangleShape2D_2r41h")
+
+[connection signal="body_exited" from="DeathZone" to="." method="_on_death_zone_body_exited"]
